@@ -1,5 +1,6 @@
 # Proyecto-Final-Fundamentos
 
+![](image.png)
 # Sistema de Gestión Académica para el Control de Estudiantes y Calificaciones
 
 Proyecto final de la asignatura **Fundamentos de Programación** (Universidad de Caldas). Consiste en una aplicación de consola desarrollada en **Java** para almacenar, consultar, validar y procesar la información académica de estudiantes y sus calificaciones mediante un menú interactivo.
