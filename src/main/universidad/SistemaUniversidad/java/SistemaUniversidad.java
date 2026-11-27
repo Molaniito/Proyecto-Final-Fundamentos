@@ -1,0 +1,219 @@
+package SistemaUniversidad.java;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class SistemaUniversidad {
+    public static List<String> listCodigoEst = new ArrayList<>();
+    public static List<String> listNombreEst = new ArrayList<>();
+    public static List<Integer> listEdadEst = new ArrayList<>();
+    public static List<String> listProgramaAcadEst = new ArrayList<>();
+    public static List<Integer> listNumeroAsignaturasEst = new ArrayList<>();
+
+    public static List<Double> listNotasEst = new ArrayList<>();
+    public static List<String> listIdAsignaturaEst = new ArrayList<>();
+    public static List<String> listCodigoNotaEst = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // MENU
+        int opcion;
+        do {
+            System.out.println("======== MENU ========");
+            System.out.print("1. Registrar Estudiante" + "\n" +
+                    "2. Consultar estudiantes" + "\n" +
+                    "3. Registrar Calificaciones" + "\n" +
+                    "4. Promedio academico" + "\n" +
+                    "5. Consultar estudiantes aprobados y reprobados" + "\n" +
+                    "6. Consultar estudiante por codigo" + "\n" +
+                    "7. Estadisticas generales" + "\n");
+            System.out.print("Ingrese una opcion:");
+            opcion = sc.nextInt();
+
+            switch (opcion) {
+                case 1:
+                    System.out.println("========== Registrar estudiante ========== ");
+                    //metodo
+                    registroEstudiante();
+                    break;
+                case 2:
+                    System.out.println("========== Consultar todos los estudiantes =========");
+                    consultarEstudiantes();
+                    break;
+                case 3:
+                    System.out.println("========== Registro de calificaciones ==========");
+                    registrarCalificaciones();
+                    break;
+                case 4:
+                    System.out.println("======= Consultar promedio por estudiante ========");
+                    promedioPorEstudiante();
+                    break;
+                case 5:
+                    System.out.println("======= Consultar estudiantes aprobados y reprobados =====");
+                    // Consultar estudiantes aprobados y reprobados
+                    break;
+                case 6:
+                    System.out.println("========== Consultar estudiantes por codigo ========");
+                    //Consultar estudiante por codigo
+                    break;
+                case 7:
+                    System.out.println("========== Estadisticas generales ========");
+                    //EstadisticasGenerales();
+                    break;
+
+                case 8:
+                    System.out.println(" ");
+                default:
+                    System.out.println("Opcion invalida");
+            }
+        } while (opcion != 8);
+        System.out.println("PROGRAMA FINALIZADO.. ¡HASTA LUEGO!");
+    }
+
+    // OPC 1
+    static void registroEstudiante() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite el codigo del estudiante: ");
+        String codigoEst = sc.nextLine();
+        boolean existeEst = false;
+
+        for (String codigo : listCodigoEst) {
+            if (codigo.equals(codigoEst)) {
+                existeEst = true;
+                break;
+            }
+        }
+
+        if (existeEst) {
+            System.out.println("El codigo ya existe");
+            return;
+        } else {
+            listCodigoEst.add(codigoEst);
+            System.out.println("Se registro correctamente el codigo");
+        }
+
+        String nombre;
+        do {
+            System.out.print("Ingrese el nombre completo: ");
+            nombre = sc.nextLine();
+        } while (nombre.isBlank());
+        listNombreEst.add(nombre);
+
+        int edad;
+        do {
+            System.out.print("Ingrese la edad: ");
+            edad = sc.nextInt();
+        } while (edad <= 0);
+        listEdadEst.add(edad);
+        sc.nextLine();
+
+        String nombrePrograma;
+        do {
+            System.out.print("Ingrese el nombre del programa: ");
+            nombrePrograma = sc.nextLine();
+        } while (nombrePrograma.isBlank());
+        listProgramaAcadEst.add(nombrePrograma);
+
+        int numeroAsignaturas;
+        do {
+            System.out.print("Ingrese el numero de asignaturas: ");
+            numeroAsignaturas = sc.nextInt();
+        } while (numeroAsignaturas <= 0);
+        listNumeroAsignaturasEst.add(numeroAsignaturas);
+
+
+        System.out.println("============== DATOS REGISTRADOS DEL ESTUDIANTE ==============" + "\n" +
+                "Codigo: " + codigoEst + "\n" +
+                "Nombre: " + nombre + "\n" +
+                "Edad: " + edad + "\n" +
+                "Nombre del Programa: " + nombrePrograma + "\n" +
+                "Numero de Asignaturas: " + numeroAsignaturas + "\n" +
+                "Se registro el estudiante con  exito");
+    }
+
+    // opc 2
+    static void consultarEstudiantes() {
+
+        System.out.println("Listar estudiantes registrados ");
+        for (int i = 0; i < listCodigoEst.size(); i++) {
+            System.out.println("Codigo: " + listCodigoEst.get(i) + "\n" +
+                    "Nombre: " + listNombreEst.get(i) + "\n" +
+                    "Edad: " + listEdadEst.get(i) + "\n" +
+                    "Nombre del Programa: " + listProgramaAcadEst.get(i) + "\n" +
+                    "Numero de Asignaturas: " + listNumeroAsignaturasEst.get(i) + "\n");
+        }
+    }
+
+    //opc 3
+    static void registrarCalificaciones() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Ingrese el codigo del estudiante: ");
+        String codigoEst = sc.nextLine();
+
+        int posicionEstudiante = -1;
+
+        for (int i = 0; i < listCodigoEst.size(); i++) {
+            if (listCodigoEst.get(i).equals(codigoEst)) {
+                posicionEstudiante = i;
+                break;
+            }
+        }
+
+        if (posicionEstudiante == -1) {
+            System.out.println("El estudiante no existe");
+            return;
+        }
+
+        int cantidadAsignaturas = listNumeroAsignaturasEst.get(posicionEstudiante);
+        System.out.println("Estudiante encontrado: " + listNombreEst.get(posicionEstudiante));
+        System.out.println("Debe registrar " + cantidadAsignaturas + " asignaturas.\n");
+
+        for (int i = 0; i < cantidadAsignaturas; i++) {
+            System.out.println("Asignatura #" + (i + 1));
+
+            System.out.print("Ingrese el ID de la asignatura: ");
+            String idAsignatura = sc.nextLine();
+
+            double nota;
+            do {
+                System.out.print("Ingrese la nota (0 - 5): ");
+                nota = sc.nextDouble();
+
+                if (nota < 0 || nota > 5) {
+                    System.out.println("Nota inválida");
+                }
+
+            } while (nota < 0 || nota > 5);
+
+            sc.nextLine();
+
+            listCodigoNotaEst.add(codigoEst);
+            listIdAsignaturaEst.add(idAsignatura);
+            listNotasEst.add(nota);
+        }
+
+        System.out.println("\n===== CALIFICACIONES REGISTRADAS =====");
+
+        for (int i = 0; i < listCodigoNotaEst.size(); i++) {
+
+            if (listCodigoNotaEst.get(i).equals(codigoEst)) {
+
+                System.out.println(
+                        "Codigo: " + listCodigoNotaEst.get(i)
+                                + " | Asignatura: " + listIdAsignaturaEst.get(i)
+                                + " | Nota: " + listNotasEst.get(i));
+            }
+        }
+    }
+
+    //opc 4
+    private static void promedioPorEstudiante() {
+
+    }
+
+}
