@@ -57,11 +57,11 @@ public class SistemaUniversidad {
                     break;
                 case 6:
                     System.out.println("========== Consultar estudiantes por codigo ========");
-                    //Consultar estudiante por codigo
+                    consultarEstudiantePorCodigo();
                     break;
                 case 7:
                     System.out.println("========== Estadisticas generales ========");
-                    //EstadisticasGenerales();
+                    estadisticasGenerales();
                     break;
 
                 case 8:
@@ -215,5 +215,105 @@ public class SistemaUniversidad {
     private static void promedioPorEstudiante() {
 
     }
+    
+    //opc 6
+    private static void consultarEstudiantePorCodigo() {
+        Scanner sc = new Scanner(System.in);
 
+        System.out.print("Ingrese el codigo del estudiante: ");
+        String codigoEst = sc.nextLine();
+
+        int posicionEstudiante = -1;
+
+        for (int i = 0; i < listCodigoEst.size(); i++) {
+            if (listCodigoEst.get(i).equals(codigoEst)) {
+                posicionEstudiante = i;
+                break;
+            }
+        }
+
+        if (posicionEstudiante == -1) {
+            System.out.println("El estudiante no existe");
+        } else {
+            System.out.println("\n===== INFORMACION DEL ESTUDIANTE =====");
+            System.out.println("Codigo del estudiante: " + listCodigoEst.get(posicionEstudiante));
+            System.out.println("Nombre completo: " + listNombreEst.get(posicionEstudiante));
+            System.out.println("Edad: " + listEdadEst.get(posicionEstudiante));
+            System.out.println("Programa academico: " + listProgramaAcadEst.get(posicionEstudiante));
+            System.out.println("Numero de asignaturas: " + listNumeroAsignaturasEst.get(posicionEstudiante));
+        }
+    }
+    private static double calcularPromedio(String codigoEst) {
+        double suma = 0;
+        int contador = 0;
+
+        for (int i = 0; i < listCodigoNotaEst.size(); i++) {
+            if (listCodigoNotaEst.get(i).equals(codigoEst)) {
+                suma += listNotasEst.get(i);
+                contador++;
+            }
+        }
+
+        if (contador == 0) {
+            return 0.0;
+        }
+        return suma / contador;
+    }
+    // opc 7
+    private static void estadisticasGenerales() {
+        if (listCodigoEst.isEmpty()) {
+            System.out.println("No hay estudiantes registrados.");
+            return;
+        }
+
+        // 1. Promedio general del grupo
+        double sumaPromedios = 0;
+        for (int i = 0; i < listCodigoEst.size(); i++) {
+            sumaPromedios += calcularPromedio(listCodigoEst.get(i));
+        }
+        double promedioGeneral = sumaPromedios / listCodigoEst.size();
+
+        // 2. Estudiante con mayor promedio y 3. Estudiante con menor promedio
+        int posMayor = 0;
+        int posMenor = 0;
+        double mayorPromedio = calcularPromedio(listCodigoEst.get(0));
+        double menorPromedio = mayorPromedio;
+
+        for (int i = 1; i < listCodigoEst.size(); i++) {
+            double promActual = calcularPromedio(listCodigoEst.get(i));
+            if (promActual > mayorPromedio) {
+                mayorPromedio = promActual;
+                posMayor = i;
+            }
+            if (promActual < menorPromedio) {
+                menorPromedio = promActual;
+                posMenor = i;
+            }
+        }
+
+        // 4. Total de estudiantes registrados
+        int totalEstudiantes = listCodigoEst.size();
+
+        // Mostrar toda la informacion junta
+        System.out.println("\n===== RESUMEN DE ESTADISTICAS GENERALES =====");
+        System.out.println("Total de estudiantes registrados: " + totalEstudiantes);
+        System.out.println("Promedio general del grupo: " + String.format(java.util.Locale.US, "%.3f", promedioGeneral));
+
+        System.out.println("\n--- Estudiante con MAYOR promedio ---");
+        System.out.println("Codigo: " + listCodigoEst.get(posMayor));
+        System.out.println("Nombre: " + listNombreEst.get(posMayor));
+        System.out.println("Edad: " + listEdadEst.get(posMayor));
+        System.out.println("Programa academico: " + listProgramaAcadEst.get(posMayor));
+        System.out.println("Numero de asignaturas: " + listNumeroAsignaturasEst.get(posMayor));
+        System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.3f", mayorPromedio));
+
+        System.out.println("\n--- Estudiante con MENOR promedio ---");
+        System.out.println("Codigo: " + listCodigoEst.get(posMenor));
+        System.out.println("Nombre: " + listNombreEst.get(posMenor));
+        System.out.println("Edad: " + listEdadEst.get(posMenor));
+        System.out.println("Programa academico: " + listProgramaAcadEst.get(posMenor));
+        System.out.println("Numero de asignaturas: " + listNumeroAsignaturasEst.get(posMenor));
+        System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.3f", menorPromedio));
+        System.out.println("=============================================\n");
+    }
 }
