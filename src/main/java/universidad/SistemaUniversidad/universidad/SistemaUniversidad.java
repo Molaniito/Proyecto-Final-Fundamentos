@@ -1,6 +1,7 @@
-package SistemaUniversidad.java;
+package universidad;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -15,6 +16,19 @@ public class SistemaUniversidad {
     public static List<String> listIdAsignaturaEst = new ArrayList<>();
     public static List<String> listCodigoNotaEst = new ArrayList<>();
     private static double NOTA_APROBACION = 3.0;
+
+    //Datos de prueba
+    static {
+        listCodigoEst.addAll(Arrays.asList("EST-101", "EST-102", "EST-103", "EST-104", "EST-105"));
+        listNombreEst.addAll(Arrays.asList("Valentina Rojas", "Mateo Morales", "Camila Vargas", "Daniel Herrera", "Sofia Mendoza"));
+        listEdadEst.addAll(Arrays.asList(19, 21, 20, 22, 18));
+        listProgramaAcadEst.addAll(Arrays.asList("Ingenieria de Sistemas", "Administracion de Empresas", "Contaduria Publica", "Ingenieria Industrial", "Diseno Grafico"));
+        listNumeroAsignaturasEst.addAll(Arrays.asList(3, 2, 3, 2, 3));
+
+        listCodigoNotaEst.addAll(Arrays.asList("EST-101", "EST-102", "EST-103", "EST-104", "EST-105"));
+        listIdAsignaturaEst.addAll(Arrays.asList("MAT-101", "ADM-202", "CON-105", "IND-301", "DIS-110"));
+        listNotasEst.addAll(Arrays.asList(4.2, 2.5, 3.8, 2.1, 4.7));
+    }
 
     public static void main(String[] args) {
 
@@ -37,38 +51,60 @@ public class SistemaUniversidad {
             switch (opcion) {
                 case 1:
                     System.out.println("========== Registrar estudiante ========== ");
-                    //metodo
                     registroEstudiante();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
                 case 2:
                     System.out.println("========== Consultar todos los estudiantes =========");
                     consultarEstudiantes();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
                 case 3:
                     System.out.println("========== Registro de calificaciones ==========");
                     registrarCalificaciones();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
                 case 4:
                     System.out.println("======= Consultar promedio por estudiante ========");
                     promedioPorEstudiante();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
                 case 5:
                     System.out.println("======= Consultar estudiantes aprobados y reprobados =====");
                     consultarAprobadosReprobados();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
                 case 6:
                     System.out.println("========== Consultar estudiantes por codigo ========");
                     consultarEstudiantePorCodigo();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
                 case 7:
                     System.out.println("========== Estadisticas generales ========");
                     estadisticasGenerales();
+                    System.out.print("Presione Enter para continuar...");
+                    sc.nextLine();
+                    sc.nextLine();
                     break;
 
                 case 8:
                     System.out.println(" ");
+                    break;
                 default:
                     System.out.println("Opcion invalida");
+                    break;
             }
         } while (opcion != 8);
         System.out.println("PROGRAMA FINALIZADO.. ¡HASTA LUEGO!");
@@ -215,8 +251,10 @@ public class SistemaUniversidad {
     // opc 4
     private static void promedioPorEstudiante() {
         System.out.println("PROMEDIO ACADEMICO");
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese el codigo del estudiante: ");
+        String codigoEst = sc.nextLine();
 
-        String codigoEst = leerTexto("Ingrese el codigo del estudiante: ");
         int posicion = buscarPosicionEstudiante(codigoEst);
 
         if (posicion == -1) {
@@ -234,7 +272,8 @@ public class SistemaUniversidad {
         System.out.println("Codigo: " + codigoEst);
         System.out.println("Nombre: " + listNombreEst.get(posicion));
         System.out.println("Cantidad de notas registradas: " + cantidadNotas);
-        System.out.printf(java.util.Locale.US, "Promedio academico: %.1f%n", promedio);
+        double promedioRedondeado = Math.round(promedio * 10.0) / 10.0;
+        System.out.println("Promedio academico: " + promedioRedondeado);
     }
 
     // OPCION 5: ESTUDIANTES APROBADOS Y REPROBADOS
@@ -242,7 +281,11 @@ public class SistemaUniversidad {
         System.out.println(" APROBADOS Y REPROBADOS ");
         System.out.println("1. Consultar estudiantes aprobados");
         System.out.println("2. Consultar estudiantes reprobados");
-        int opcion = leerEntero("Seleccione una lista: ");
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Seleccione una opcion: ");
+        int opcion = sc.nextInt();
+
 
         if (opcion != 1 && opcion != 2) {
             System.out.println("Opcion invalida.");
@@ -263,9 +306,14 @@ public class SistemaUniversidad {
 
             if ((opcion == 1 && aprobado) || (opcion == 2 && !aprobado)) {
                 if (!encontrado) {
-                    System.out.println(opcion == 1
-                            ? " ESTUDIANTES APROBADOS "
-                            : " ESTUDIANTES REPROBADOS ");
+                    switch (opcion) {
+                        case 1:
+                            System.out.println(" ESTUDIANTES APROBADOS ");
+                            break;
+                        case 2:
+                            System.out.println(" ESTUDIANTES REPROBADOS ");
+                            break;
+                    }
                 }
 
                 encontrado = true;
@@ -381,12 +429,6 @@ public class SistemaUniversidad {
         System.out.println("=============================================\n");
     }
 
-   private static String leerTexto(String mensaje) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print(mensaje);
-        return sc.nextLine();
-    }
-
     private static int buscarPosicionEstudiante(String codigoEst) {
         for (int i = 0; i < listCodigoEst.size(); i++) {
             if (listCodigoEst.get(i).trim().equalsIgnoreCase(codigoEst.trim())) {
@@ -406,11 +448,6 @@ public class SistemaUniversidad {
         return contador;
     }
 
-    private static int leerEntero(String mensaje) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print(mensaje);
-        return sc.nextInt();
-    }
 }
 
 
