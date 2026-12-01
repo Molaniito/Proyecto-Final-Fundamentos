@@ -11,7 +11,7 @@ Proyecto final de la asignatura **Fundamentos de Programación** (Universidad de
 
 * **Institución:** Universidad de Caldas
 * **Asignatura:** Fundamentos de Programación
-* **Modalidad:** Trabajo grupal (máximo 4 estudiantes)
+* **Modalidad:** Trabajo grupal (4 estudiantes)
 * **Lenguaje de programación:** Java
 * **Entorno de desarrollo (IDE):** Apache NetBeans
 * **Control de versiones:** Git
@@ -89,25 +89,36 @@ El programa opera mediante un menú principal que solicita ingresar una opción 
 3. Regresa al menú principal.
 
 ### 7. Mostrar estadísticas del grupo
-Despliega un submenú con las siguientes opciones:
-* **Opción 1 — Promedio general del grupo:** recorre los estudiantes registrados, obtiene el promedio académico de cada uno, suma todos los promedios y divide entre la cantidad de estudiantes. Muestra el resultado y vuelve al menú.
-* **Opción 2 — Estudiante con mayor promedio:** recorre la lista de promedios comparando valores hasta encontrar el mayor. Muestra al estudiante con mayor promedio y toda su información, luego vuelve al menú.
-* **Opción 3 — Estudiante con menor promedio:** recorre la lista de promedios comparando valores hasta encontrar el menor. Muestra al estudiante con menor promedio y toda su información, luego vuelve al menú.
-* **Opción 4 — Total de estudiantes registrados:** recorre la lista de estudiantes sumando de uno en uno y muestra el total registrado antes de volver al menú.
+Despliega las estadisticas de los estudiantes: 
+* **Promedio general del grupo:** recorre los estudiantes registrados, obtiene el promedio académico de cada uno, suma todos los promedios y divide entre la cantidad de estudiantes. Muestra el resultado y vuelve al menú.
+* **Estudiante con mayor promedio:** recorre la lista de promedios comparando valores hasta encontrar el mayor. Muestra al estudiante con mayor promedio y toda su información, luego vuelve al menú.
+* **Estudiante con menor promedio:** recorre la lista de promedios comparando valores hasta encontrar el menor. Muestra al estudiante con menor promedio y toda su información, luego vuelve al menú.
+* **Total de estudiantes registrados:** recorre la lista de estudiantes sumando de uno en uno y muestra el total registrado antes de volver al menú.
 
 
 ### 8. Salir
 * Finaliza la ejecución del programa.
 
 ---
-
 ## Estructura del Repositorio (Git)
 
 ```text
 proyecto-final-fundamentos/
-├── docs/
-│   └── PROYECTO FINAL.docx.pdf
+└── src/
+|    └── main/
+|        └── java/
+|            └── universidad/
+|                └── SistemaUniversidad.java
 │ 
-├── src/
-│   └── (clases o métodos del sistema en Java)
 └── README.md
+└── imagen.png
+```
+---
+## Autores 👨‍💻
+
+- Sofia Noreña
+- Jeisson Garcia
+- Santiago Molano
+- Isabela Carrillo
+
+---
