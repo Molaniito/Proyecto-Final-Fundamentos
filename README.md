@@ -11,12 +11,7 @@ Proyecto final de la asignatura **Fundamentos de Programación** (Universidad de
 
 * **Institución:** Universidad de Caldas
 * **Asignatura:** Fundamentos de Programación
-* **Modalidad:** Trabajo grupal (4 estudiantes) 
-*               - Sofia Noreña 
-*               - Jeisson Garcia
-*               - Santiago Molano
-*               - Isabela Carrillo
-*           
+* **Modalidad:** Trabajo grupal (4 estudiantes)
 * **Lenguaje de programación:** Java
 * **Entorno de desarrollo (IDE):** Apache NetBeans
 * **Control de versiones:** Git
@@ -105,7 +100,6 @@ Despliega las estadisticas de los estudiantes:
 * Finaliza la ejecución del programa.
 
 ---
-
 ## Estructura del Repositorio (Git)
 
 ```text
@@ -118,4 +112,13 @@ proyecto-final-fundamentos/
 │ 
 └── README.md
 └── imagen.png
+```
+---
+## Autores 👨‍💻
 
+- Sofia Noreña
+- Jeisson Garcia
+- Santiago Molano
+- Isabela Carrillo
+
+---
