@@ -14,7 +14,7 @@ public class SistemaUniversidad {
     public static List<Double> listNotasEst = new ArrayList<>();
     public static List<String> listIdAsignaturaEst = new ArrayList<>();
     public static List<String> listCodigoNotaEst = new ArrayList<>();
-    private static double NOTA_APROBACION;
+    private static double NOTA_APROBACION = 3.0;
 
     public static void main(String[] args) {
 
@@ -54,7 +54,7 @@ public class SistemaUniversidad {
                     break;
                 case 5:
                     System.out.println("======= Consultar estudiantes aprobados y reprobados =====");
-                    // Consultar estudiantes aprobados y reprobados
+                    consultarAprobadosReprobados();
                     break;
                 case 6:
                     System.out.println("========== Consultar estudiantes por codigo ========");
@@ -212,9 +212,9 @@ public class SistemaUniversidad {
         }
     }
 
-    //opc 4
+    // opc 4
     private static void promedioPorEstudiante() {
-     System.out.println("PROMEDIO ACADEMICO");
+        System.out.println("PROMEDIO ACADEMICO");
 
         String codigoEst = leerTexto("Ingrese el codigo del estudiante: ");
         int posicion = buscarPosicionEstudiante(codigoEst);
@@ -234,11 +234,10 @@ public class SistemaUniversidad {
         System.out.println("Codigo: " + codigoEst);
         System.out.println("Nombre: " + listNombreEst.get(posicion));
         System.out.println("Cantidad de notas registradas: " + cantidadNotas);
-        System.out.printf("Promedio academico: ", promedio);
-    
+        System.out.printf(java.util.Locale.US, "Promedio academico: %.1f%n", promedio);
     }
-    
-      // OPCION 5: ESTUDIANTES APROBADOS Y REPROBADOS
+
+    // OPCION 5: ESTUDIANTES APROBADOS Y REPROBADOS
     private static void consultarAprobadosReprobados() {
         System.out.println(" APROBADOS Y REPROBADOS ");
         System.out.println("1. Consultar estudiantes aprobados");
@@ -255,7 +254,6 @@ public class SistemaUniversidad {
         for (int i = 0; i < listCodigoEst.size(); i++) {
             String codigo = listCodigoEst.get(i);
 
-            
             if (contarNotas(codigo) == 0) {
                 continue;
             }
@@ -273,8 +271,7 @@ public class SistemaUniversidad {
                 encontrado = true;
                 System.out.println("Codigo: " + codigo);
                 System.out.println("Nombre: " + listNombreEst.get(i));
-                System.out.printf("Promedio: ", promedio);
-                
+                System.out.printf(java.util.Locale.US, "Promedio: %.1f%n%n", promedio);
             }
         }
 
@@ -364,7 +361,7 @@ public class SistemaUniversidad {
         // Mostrar toda la informacion junta
         System.out.println("\n===== RESUMEN DE ESTADISTICAS GENERALES =====");
         System.out.println("Total de estudiantes registrados: " + totalEstudiantes);
-        System.out.println("Promedio general del grupo: " + String.format(java.util.Locale.US, "%.3f", promedioGeneral));
+        System.out.println("Promedio general del grupo: " + String.format(java.util.Locale.US, "%.1f", promedioGeneral));
 
         System.out.println("\n--- Estudiante con MAYOR promedio ---");
         System.out.println("Codigo: " + listCodigoEst.get(posMayor));
@@ -372,7 +369,7 @@ public class SistemaUniversidad {
         System.out.println("Edad: " + listEdadEst.get(posMayor));
         System.out.println("Programa academico: " + listProgramaAcadEst.get(posMayor));
         System.out.println("Numero de asignaturas: " + listNumeroAsignaturasEst.get(posMayor));
-        System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.3f", mayorPromedio));
+        System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.1f", mayorPromedio));
 
         System.out.println("\n--- Estudiante con MENOR promedio ---");
         System.out.println("Codigo: " + listCodigoEst.get(posMenor));
@@ -380,23 +377,40 @@ public class SistemaUniversidad {
         System.out.println("Edad: " + listEdadEst.get(posMenor));
         System.out.println("Programa academico: " + listProgramaAcadEst.get(posMenor));
         System.out.println("Numero de asignaturas: " + listNumeroAsignaturasEst.get(posMenor));
-        System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.3f", menorPromedio));
+        System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.1f", menorPromedio));
         System.out.println("=============================================\n");
     }
 
-    private static String leerTexto(String ingrese_el_codigo_del_estudiante_) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+   private static String leerTexto(String mensaje) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(mensaje);
+        return sc.nextLine();
     }
 
     private static int buscarPosicionEstudiante(String codigoEst) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        for (int i = 0; i < listCodigoEst.size(); i++) {
+            if (listCodigoEst.get(i).trim().equalsIgnoreCase(codigoEst.trim())) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     private static int contarNotas(String codigoEst) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int contador = 0;
+        for (int i = 0; i < listCodigoNotaEst.size(); i++) {
+            if (listCodigoNotaEst.get(i).trim().equalsIgnoreCase(codigoEst.trim())) {
+                contador++;
+            }
+        }
+        return contador;
     }
 
-    private static int leerEntero(String seleccione_una_lista_) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    private static int leerEntero(String mensaje) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(mensaje);
+        return sc.nextInt();
     }
 }
+
+
