@@ -14,6 +14,7 @@ public class SistemaUniversidad {
     public static List<Double> listNotasEst = new ArrayList<>();
     public static List<String> listIdAsignaturaEst = new ArrayList<>();
     public static List<String> listCodigoNotaEst = new ArrayList<>();
+    private static double NOTA_APROBACION;
 
     public static void main(String[] args) {
 
@@ -213,7 +214,73 @@ public class SistemaUniversidad {
 
     //opc 4
     private static void promedioPorEstudiante() {
+     System.out.println("PROMEDIO ACADEMICO");
 
+        String codigoEst = leerTexto("Ingrese el codigo del estudiante: ");
+        int posicion = buscarPosicionEstudiante(codigoEst);
+
+        if (posicion == -1) {
+            System.out.println("El estudiante no existe.");
+            return;
+        }
+
+        int cantidadNotas = contarNotas(codigoEst);
+        if (cantidadNotas == 0) {
+            System.out.println("El estudiante aun no tiene calificaciones.");
+            return;
+        }
+
+        double promedio = calcularPromedio(codigoEst);
+        System.out.println("Codigo: " + codigoEst);
+        System.out.println("Nombre: " + listNombreEst.get(posicion));
+        System.out.println("Cantidad de notas registradas: " + cantidadNotas);
+        System.out.printf("Promedio academico: ", promedio);
+    
+    }
+    
+      // OPCION 5: ESTUDIANTES APROBADOS Y REPROBADOS
+    private static void consultarAprobadosReprobados() {
+        System.out.println(" APROBADOS Y REPROBADOS ");
+        System.out.println("1. Consultar estudiantes aprobados");
+        System.out.println("2. Consultar estudiantes reprobados");
+        int opcion = leerEntero("Seleccione una lista: ");
+
+        if (opcion != 1 && opcion != 2) {
+            System.out.println("Opcion invalida.");
+            return;
+        }
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < listCodigoEst.size(); i++) {
+            String codigo = listCodigoEst.get(i);
+
+            
+            if (contarNotas(codigo) == 0) {
+                continue;
+            }
+
+            double promedio = calcularPromedio(codigo);
+            boolean aprobado = promedio >= NOTA_APROBACION;
+
+            if ((opcion == 1 && aprobado) || (opcion == 2 && !aprobado)) {
+                if (!encontrado) {
+                    System.out.println(opcion == 1
+                            ? " ESTUDIANTES APROBADOS "
+                            : " ESTUDIANTES REPROBADOS ");
+                }
+
+                encontrado = true;
+                System.out.println("Codigo: " + codigo);
+                System.out.println("Nombre: " + listNombreEst.get(i));
+                System.out.printf("Promedio: ", promedio);
+                
+            }
+        }
+
+        if (!encontrado) {
+            System.out.println("No hay estudiantes clasificados en esta lista con notas registradas.");
+        }
     }
     
     //opc 6
@@ -315,5 +382,21 @@ public class SistemaUniversidad {
         System.out.println("Numero de asignaturas: " + listNumeroAsignaturasEst.get(posMenor));
         System.out.println("Promedio: " + String.format(java.util.Locale.US, "%.3f", menorPromedio));
         System.out.println("=============================================\n");
+    }
+
+    private static String leerTexto(String ingrese_el_codigo_del_estudiante_) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private static int buscarPosicionEstudiante(String codigoEst) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private static int contarNotas(String codigoEst) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private static int leerEntero(String seleccione_una_lista_) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
