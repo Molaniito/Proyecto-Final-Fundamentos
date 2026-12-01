@@ -18,17 +18,17 @@ public class SistemaUniversidad {
     private static double NOTA_APROBACION = 3.0;
 
     //Datos de prueba
-    static {
-        listCodigoEst.addAll(Arrays.asList("EST-101", "EST-102", "EST-103", "EST-104", "EST-105"));
-        listNombreEst.addAll(Arrays.asList("Valentina Rojas", "Mateo Morales", "Camila Vargas", "Daniel Herrera", "Sofia Mendoza"));
-        listEdadEst.addAll(Arrays.asList(19, 21, 20, 22, 18));
-        listProgramaAcadEst.addAll(Arrays.asList("Ingenieria de Sistemas", "Administracion de Empresas", "Contaduria Publica", "Ingenieria Industrial", "Diseno Grafico"));
-        listNumeroAsignaturasEst.addAll(Arrays.asList(3, 2, 3, 2, 3));
+    //static {
+    //    listCodigoEst.addAll(Arrays.asList("EST-101", "EST-102", "EST-103", "EST-104", "EST-105"));
+    //    listNombreEst.addAll(Arrays.asList("Valentina Rojas", "Mateo Morales", "Camila Vargas", "Daniel Herrera", "Sofia Mendoza"));
+    //    listEdadEst.addAll(Arrays.asList(19, 21, 20, 22, 18));
+    //    listProgramaAcadEst.addAll(Arrays.asList("Ingenieria de Sistemas", "Administracion de Empresas", "Contaduria Publica", "Ingenieria Industrial", "Diseno Grafico"));
+    //    listNumeroAsignaturasEst.addAll(Arrays.asList(3, 2, 3, 2, 3));
 
-        listCodigoNotaEst.addAll(Arrays.asList("EST-101", "EST-102", "EST-103", "EST-104", "EST-105"));
-        listIdAsignaturaEst.addAll(Arrays.asList("MAT-101", "ADM-202", "CON-105", "IND-301", "DIS-110"));
-        listNotasEst.addAll(Arrays.asList(4.2, 2.5, 3.8, 2.1, 4.7));
-    }
+    //    listCodigoNotaEst.addAll(Arrays.asList("EST-101", "EST-102", "EST-103", "EST-104", "EST-105"));
+    //    listIdAsignaturaEst.addAll(Arrays.asList("MAT-101", "ADM-202", "CON-105", "IND-301", "DIS-110"));
+    //    listNotasEst.addAll(Arrays.asList(4.2, 2.5, 3.8, 2.1, 4.7));
+    // }
 
     public static void main(String[] args) {
 
